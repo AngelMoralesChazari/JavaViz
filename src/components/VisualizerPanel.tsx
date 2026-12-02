@@ -1,17 +1,5 @@
 import React from 'react';
-import {
-  ChevronLeft,
-  ChevronRight,
-  ChevronsLeft,
-  ChevronsRight,
-  Pause,
-  Play,
-  Terminal,
-  Box,
-  Grid3X3,
-  Variable,
-  Sparkles,
-} from 'lucide-react';
+import { GoogleIcon } from './GoogleIcon';
 import {
   ArrayHighlight,
   ExecutionStep,
@@ -97,7 +85,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
     return (
       <div className="flex flex-col items-center justify-center h-full bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center shadow-xl dark:shadow-none transition-colors">
         <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-4">
-          <Sparkles className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />
+          <GoogleIcon name="memory" className="text-[32px] text-indigo-600 dark:text-indigo-400" />
         </div>
         <h3 className="text-xl font-semibold text-slate-800 dark:text-slate-200 mb-2">
           {hasError ? 'Corrige el error para visualizar' : 'Listo para visualizar tu código'}
@@ -153,7 +141,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
             title="Ir al inicio"
             className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
           >
-            <ChevronsLeft className="w-4 h-4" />
+            <GoogleIcon name="first_page" className="text-[20px]" />
           </button>
           <button
             onClick={() => onSelectStep(Math.max(0, currentStepIdx - 1))}
@@ -161,25 +149,24 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
             title="Paso anterior"
             className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <GoogleIcon name="chevron_left" className="text-[20px]" />
           </button>
 
           <button
             onClick={onTogglePlay}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
-              isPlaying
+            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${isPlaying
                 ? 'bg-amber-100 text-amber-800 border-amber-300 hover:bg-amber-200/80 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/40 dark:hover:bg-amber-500/30'
                 : 'bg-emerald-100 text-emerald-800 border-emerald-300 hover:bg-emerald-200/80 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40 dark:hover:bg-emerald-500/30'
-            }`}
+              }`}
           >
             {isPlaying ? (
               <>
-                <Pause className="w-4 h-4 fill-current" />
+                <GoogleIcon name="pause" filled className="text-[18px]" />
                 Pausar
               </>
             ) : (
               <>
-                <Play className="w-4 h-4 fill-current" />
+                <GoogleIcon name="play_arrow" filled className="text-[18px]" />
                 Reproducir
               </>
             )}
@@ -191,7 +178,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
             title="Siguiente paso"
             className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
           >
-            <ChevronRight className="w-4 h-4" />
+            <GoogleIcon name="chevron_right" className="text-[20px]" />
           </button>
           <button
             onClick={() => onSelectStep(totalSteps - 1)}
@@ -199,7 +186,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
             title="Ir al final"
             className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
           >
-            <ChevronsRight className="w-4 h-4" />
+            <GoogleIcon name="last_page" className="text-[20px]" />
           </button>
         </div>
 
@@ -241,7 +228,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
         <span className="text-xs sm:text-sm font-mono font-semibold text-amber-700 dark:text-amber-300/90 bg-amber-100 dark:bg-amber-500/10 px-2.5 py-0.5 rounded border border-amber-300 dark:border-amber-500/20 shrink-0">
           Línea {step.line}
         </span>
-        <p className="text-base text-slate-800 dark:text-slate-100 font-medium leading-snug">
+        <p className="text-base sm:text-lg text-slate-800 dark:text-slate-100 font-medium leading-snug">
           {step.description}
         </p>
       </div>
@@ -252,7 +239,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
         {step.arrays.length > 0 && (
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              <Box className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              <GoogleIcon name="view_array" className="text-[18px] text-indigo-600 dark:text-indigo-400" />
               <span>Arreglos (1D)</span>
             </div>
 
@@ -267,7 +254,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
                       <span className="font-mono text-base font-bold text-indigo-700 dark:text-indigo-300">
                         {arr.name}
                       </span>
-                      <span className="text-sm font-mono text-slate-500">
+                      <span className="text-sm font-mono font-semibold text-cyan-700 dark:text-cyan-300">
                         {arr.elementType}[{arr.length}]
                       </span>
                     </div>
@@ -312,7 +299,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
 
                           {/* Cell Box */}
                           <div
-                            className={`min-w-[4rem] h-16 px-3 rounded-xl border-2 flex items-center justify-center font-mono text-lg font-bold transition-all duration-200 ${cellStyle}`}
+                            className={`min-w-[4.5rem] h-[4.5rem] px-3.5 rounded-xl border-2 flex items-center justify-center font-mono text-xl font-bold transition-all duration-200 ${cellStyle}`}
                           >
                             <span className={val === null ? 'text-slate-400 dark:text-slate-500 italic text-sm' : ''}>
                               {formatCellValue(val)}
@@ -320,7 +307,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
                           </div>
 
                           {/* Index Label */}
-                          <span className="mt-1.5 text-xs font-mono font-medium text-slate-500 dark:text-slate-400">
+                          <span className="mt-1.5 text-xs sm:text-sm font-mono font-semibold text-slate-700 dark:text-slate-200">
                             [{idx}]
                           </span>
                         </div>
@@ -337,7 +324,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
         {step.matrices.length > 0 && (
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              <Grid3X3 className="w-4 h-4 text-violet-600 dark:text-violet-400" />
+              <GoogleIcon name="grid_on" className="text-[18px] text-violet-600 dark:text-violet-400" />
               <span>Matrices (2D)</span>
             </div>
 
@@ -352,7 +339,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
                       <span className="font-mono text-base font-bold text-violet-700 dark:text-violet-300">
                         {mat.name}
                       </span>
-                      <span className="text-sm font-mono text-slate-500">
+                      <span className="text-sm font-mono font-semibold text-cyan-700 dark:text-cyan-300">
                         {mat.elementType}[{mat.rows}][{mat.cols}]
                       </span>
                     </div>
@@ -369,7 +356,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
                         return (
                           <div
                             key={cIdx}
-                            className="w-16 mx-1 flex flex-col items-center justify-end"
+                            className="w-[4.5rem] mx-1 flex flex-col items-center justify-end"
                           >
                             {colPtrs.map((p, pIdx) => (
                               <span
@@ -379,7 +366,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
                                 {p.varName} ↓
                               </span>
                             ))}
-                            <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                            <span className="text-xs sm:text-sm font-mono font-semibold text-slate-700 dark:text-slate-200">
                               [{cIdx}]
                             </span>
                           </div>
@@ -406,11 +393,10 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
                                 </span>
                               ))}
                               <span
-                                className={`text-xs font-mono ${
-                                  isRowHighlighted
+                                className={`text-xs sm:text-sm font-mono font-semibold ${isRowHighlighted
                                     ? 'text-amber-600 dark:text-amber-300 font-bold'
-                                    : 'text-slate-500 dark:text-slate-400'
-                                }`}
+                                    : 'text-slate-700 dark:text-slate-200'
+                                  }`}
                               >
                                 [{rIdx}]
                               </span>
@@ -440,7 +426,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
                               return (
                                 <div
                                   key={cIdx}
-                                  className={`w-16 h-14 mx-1 rounded-xl border-2 flex items-center justify-center font-mono text-lg font-bold transition-all duration-200 ${cellStyle}`}
+                                  className={`w-[4.5rem] h-16 mx-1 rounded-xl border-2 flex items-center justify-center font-mono text-xl font-bold transition-all duration-200 ${cellStyle}`}
                                 >
                                   {formatCellValue(val)}
                                 </div>
@@ -461,7 +447,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
         {step.variables.length > 0 && (
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              <Variable className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+              <GoogleIcon name="data_object" className="text-[18px] text-emerald-600 dark:text-emerald-400" />
               <span>Variables</span>
             </div>
 
@@ -469,15 +455,14 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
               {step.variables.map((v) => (
                 <div
                   key={v.name}
-                  className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl border font-mono text-sm transition-all duration-200 ${
-                    v.changed
+                  className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl border font-mono text-base transition-all duration-200 ${v.changed
                       ? 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-400 dark:border-emerald-400/60 text-emerald-900 dark:text-emerald-200 shadow-sm shadow-emerald-500/10'
                       : 'bg-white dark:bg-slate-950/70 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300'
-                  }`}
+                    }`}
                 >
-                  <span className="text-slate-400 dark:text-slate-500">{v.type}</span>
+                  <span className="font-semibold text-cyan-700 dark:text-cyan-300">{v.type}</span>
                   <span className="font-bold text-slate-900 dark:text-slate-100">{v.name}</span>
-                  <span className="text-slate-400 dark:text-slate-600">=</span>
+                  <span className="text-slate-500 dark:text-slate-400">=</span>
                   <span className="font-bold text-indigo-600 dark:text-indigo-300">
                     {formatCellValue(v.value)}
                   </span>
@@ -489,7 +474,7 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
 
         {/* Legend */}
         {(step.arrays.length > 0 || step.matrices.length > 0) && (
-          <div className="flex flex-wrap items-center gap-5 pt-2 border-t border-slate-200 dark:border-slate-800/70 text-xs text-slate-600 dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-5 pt-2 border-t border-slate-200 dark:border-slate-800/70 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
             <span className="flex items-center gap-2">
               <span className="w-3.5 h-3.5 rounded bg-emerald-200 dark:bg-emerald-500/30 border border-emerald-500 dark:border-emerald-400" />
               Escritura (asignación)
@@ -504,20 +489,21 @@ export const VisualizerPanel: React.FC<VisualizerPanelProps> = ({
             </span>
           </div>
         )}
+
       </div>
 
       {/* Console Output Panel (Raised & Larger for Projection) */}
       <div className="border-t border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-950/90">
         <div className="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">
-            <Terminal className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+            <GoogleIcon name="terminal" className="text-[18px] text-cyan-600 dark:text-cyan-400" />
             <span>Consola (System.out)</span>
           </div>
           <span className="text-xs text-slate-500 font-mono">
             {step.consoleOutput.length} {step.consoleOutput.length === 1 ? 'línea' : 'líneas'}
           </span>
         </div>
-        <div className="h-44 overflow-y-auto px-4 py-3 font-mono text-sm space-y-1.5">
+        <div className="h-44 overflow-y-auto px-4 py-3 font-mono text-[15px] space-y-1.5">
           {step.consoleOutput.length === 0 ? (
             <span className="text-slate-400 dark:text-slate-600 italic">
               Sin salida en consola todavía...

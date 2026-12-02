@@ -45,7 +45,7 @@ export function highlightJavaLine(line: string): React.ReactNode[] {
     // Single-line comment
     if (line[i] === '/' && line[i + 1] === '/') {
       nodes.push(
-        <span key={key++} className="text-slate-400 dark:text-slate-500 italic">
+        <span key={key++} className="text-slate-400 dark:text-slate-500">
           {line.slice(i)}
         </span>
       );
@@ -57,7 +57,7 @@ export function highlightJavaLine(line: string): React.ReactNode[] {
       const end = line.indexOf('*/', i + 2);
       const slice = end === -1 ? line.slice(i) : line.slice(i, end + 2);
       nodes.push(
-        <span key={key++} className="text-slate-400 dark:text-slate-500 italic">
+        <span key={key++} className="text-slate-400 dark:text-slate-500">
           {slice}
         </span>
       );
@@ -104,7 +104,7 @@ export function highlightJavaLine(line: string): React.ReactNode[] {
       let j = i;
       while (j < len && /[0-9.fFdDlL]/.test(line[j])) j++;
       nodes.push(
-        <span key={key++} className="text-amber-600 dark:text-amber-300 font-medium">
+        <span key={key++} className="text-amber-600 dark:text-amber-300">
           {line.slice(i, j)}
         </span>
       );
@@ -120,13 +120,13 @@ export function highlightJavaLine(line: string): React.ReactNode[] {
 
       if (KEYWORDS.has(word)) {
         nodes.push(
-          <span key={key++} className="text-violet-600 dark:text-violet-400 font-semibold">
+          <span key={key++} className="text-violet-600 dark:text-violet-400">
             {word}
           </span>
         );
       } else if (TYPES.has(word)) {
         nodes.push(
-          <span key={key++} className="text-cyan-600 dark:text-cyan-300 font-semibold">
+          <span key={key++} className="text-cyan-600 dark:text-cyan-300">
             {word}
           </span>
         );

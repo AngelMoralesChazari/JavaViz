@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
-import { Play, RotateCcw, Code2, AlertCircle } from 'lucide-react';
 import { highlightJavaLine } from '../utils/javaHighlighter';
+import { GoogleIcon } from './GoogleIcon';
 
 interface CodeEditorProps {
   code: string;
@@ -72,7 +72,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
             <span className="w-3 h-3 rounded-full bg-emerald-500/85" />
           </div>
           <div className="h-4 w-px bg-slate-300 dark:bg-slate-800 mx-1" />
-          <Code2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+          <GoogleIcon name="code" className="text-[20px] text-indigo-600 dark:text-indigo-400" />
           <span className="text-sm font-semibold tracking-wide text-slate-700 dark:text-slate-200">
             Main.java
           </span>
@@ -85,7 +85,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
               title="Reiniciar ejecución"
               className="flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4" />
+              <GoogleIcon name="restart_alt" className="text-[18px]" />
               Reiniciar
             </button>
           )}
@@ -93,7 +93,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
             onClick={onRun}
             className="flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 rounded-lg shadow-lg shadow-indigo-500/25 transition-all cursor-pointer active:scale-95"
           >
-            <Play className="w-4 h-4 fill-current" />
+            <GoogleIcon name="play_arrow" filled className="text-[18px]" />
             Ejecutar Paso a Paso
           </button>
         </div>
@@ -113,13 +113,12 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
             return (
               <div
                 key={lineNum}
-                className={`px-2.5 h-7 leading-7 text-[13px] font-mono flex items-center justify-end gap-1 transition-colors ${
-                  isError
+                className={`px-2.5 h-8 leading-8 text-sm font-mono flex items-center justify-end gap-1 transition-colors ${isError
                     ? 'text-rose-600 dark:text-rose-400 font-bold bg-rose-500/15'
                     : isActive
-                    ? 'text-amber-600 dark:text-amber-300 font-bold bg-indigo-500/15 dark:bg-indigo-500/20'
-                    : 'text-slate-400 dark:text-slate-600'
-                }`}
+                      ? 'text-amber-600 dark:text-amber-300 font-bold bg-indigo-500/15 dark:bg-indigo-500/20'
+                      : 'text-slate-400 dark:text-slate-600'
+                  }`}
               >
                 {isActive && <span className="text-[11px] text-amber-500 dark:text-amber-400">▶</span>}
                 <span>{lineNum}</span>
@@ -143,13 +142,12 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
               return (
                 <div
                   key={lineNum}
-                  className={`h-7 w-full transition-colors duration-150 ${
-                    isError
+                  className={`h-8 w-full transition-colors duration-150 ${isError
                       ? 'bg-rose-500/15 border-l-3 border-rose-500'
                       : isActive
-                      ? 'bg-indigo-500/12 dark:bg-indigo-500/20 border-l-3 border-amber-500 dark:border-amber-400'
-                      : ''
-                  }`}
+                        ? 'bg-indigo-500/12 dark:bg-indigo-500/20 border-l-3 border-amber-500 dark:border-amber-400'
+                        : ''
+                    }`}
                 />
               );
             })}
@@ -159,10 +157,10 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
           <pre
             ref={syntaxRef}
             aria-hidden="true"
-            className="absolute inset-0 z-[5] py-4 px-4 m-0 font-mono text-[15px] leading-7 pointer-events-none overflow-hidden whitespace-pre"
+            className="absolute inset-0 z-[5] py-4 px-4 m-0 font-mono font-normal tracking-normal text-[17px] leading-8 pointer-events-none overflow-hidden whitespace-pre [font-variant-ligatures:none] [tab-size:4]"
           >
             {lines.map((line, idx) => (
-              <div key={idx} className="h-7 leading-7">
+              <div key={idx} className="h-8 leading-8">
                 {highlightJavaLine(line)}
               </div>
             ))}
@@ -179,8 +177,9 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
             autoCapitalize="off"
             autoComplete="off"
             autoCorrect="off"
+            wrap="off"
             placeholder="Escribe tu código Java aquí..."
-            className="relative z-10 w-full h-full py-4 px-4 bg-transparent text-transparent font-mono text-[15px] leading-7 resize-none focus:outline-none whitespace-pre overflow-auto caret-indigo-600 dark:caret-indigo-400 selection:bg-indigo-500/25"
+            className="relative z-10 w-full h-full py-4 px-4 bg-transparent text-transparent font-mono font-normal tracking-normal text-[17px] leading-8 resize-none focus:outline-none whitespace-pre overflow-auto caret-indigo-600 dark:caret-indigo-400 selection:bg-indigo-500/25 [font-variant-ligatures:none] [tab-size:4]"
           />
         </div>
       </div>
@@ -188,7 +187,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
       {/* Error Banner */}
       {errorMessage && (
         <div className="flex items-start gap-2.5 px-4 py-3 bg-rose-50 dark:bg-rose-950/70 border-t border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-200 text-sm">
-          <AlertCircle className="w-4 h-4 text-rose-500 dark:text-rose-400 shrink-0 mt-0.5" />
+          <GoogleIcon name="error" className="text-[18px] text-rose-500 dark:text-rose-400 shrink-0 mt-0.5" />
           <div>
             <span className="font-semibold text-rose-800 dark:text-rose-300">
               {errorLine ? `Error en la línea ${errorLine}: ` : 'Error: '}

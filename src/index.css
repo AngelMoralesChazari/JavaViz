@@ -14,7 +14,27 @@
 
   code, pre, textarea {
     font-family: var(--font-mono);
+    font-variant-ligatures: none;
+    tab-size: 4;
   }
+}
+
+.material-symbols-rounded {
+  font-family: 'Material Symbols Rounded';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
 }
 
 /* Custom sleek scrollbars */

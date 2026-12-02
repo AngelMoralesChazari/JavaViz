@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
-import { Braces, Layers, BookOpen, Sun, Moon } from 'lucide-react';
+import { GoogleIcon } from './components/GoogleIcon';
 import { CODE_PRESETS, CodePreset } from './data/presets';
 import { executeJavaCode } from './engine/interpreter';
 import { ExecutionStep } from './engine/types';
@@ -110,7 +110,7 @@ export function App() {
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
               <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
-                <Braces className="w-6 h-6 text-white" />
+                <GoogleIcon name="data_object" className="text-[24px] text-white" />
               </div>
               <div>
                 <div className="flex items-center gap-2.5">
@@ -133,7 +133,11 @@ export function App() {
               title={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
               className="xl:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 text-xs font-semibold transition-colors cursor-pointer"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-indigo-600" />}
+              {theme === 'dark' ? (
+                <GoogleIcon name="light_mode" className="text-[18px] text-amber-400" />
+              ) : (
+                <GoogleIcon name="dark_mode" className="text-[18px] text-indigo-600" />
+              )}
               <span>{theme === 'dark' ? 'Claro' : 'Oscuro'}</span>
             </button>
           </div>
@@ -153,7 +157,7 @@ export function App() {
                         : 'bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
                       }`}
                   >
-                    <Layers className="w-3.5 h-3.5 opacity-80" />
+                    <GoogleIcon name="layers" className="text-[16px] opacity-80" />
                     {preset.title}
                   </button>
                 );
@@ -168,12 +172,12 @@ export function App() {
             >
               {theme === 'dark' ? (
                 <>
-                  <Sun className="w-4 h-4 text-amber-400" />
+                  <GoogleIcon name="light_mode" className="text-[18px] text-amber-400" />
                   <span>Claro</span>
                 </>
               ) : (
                 <>
-                  <Moon className="w-4 h-4 text-indigo-600" />
+                  <GoogleIcon name="dark_mode" className="text-[18px] text-indigo-600" />
                   <span>Oscuro</span>
                 </>
               )}
